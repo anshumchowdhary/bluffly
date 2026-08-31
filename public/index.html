@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>2 Truths ✕ 1 Lie</title>
+  <meta name="description" content="A real-time multiplayer party game — spot the lie, fool your friends." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="bg-fx" aria-hidden="true"></div>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ===================== LANDING ===================== -->
+  <section id="screen-landing" class="screen active">
+    <div class="landing-card glass">
+      <h1 class="logo">2 Truths <span class="lie-x">✕</span> 1 Lie</h1>
+      <p class="tagline">Spot the lie. Fool your friends. Real-time, in your browser.</p>
+
+      <div class="field">
+        <label for="input-name">Your name</label>
+        <input id="input-name" type="text" maxlength="16" placeholder="e.g. Jordan" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label>Pick an avatar</label>
+        <div id="avatar-grid" class="avatar-grid"></div>
+      </div>
+
+      <div id="landing-error" class="field-error"></div>
+
+      <div class="landing-actions">
+        <button id="btn-show-create" class="btn btn-primary">Create Room</button>
+        <button id="btn-show-join" class="btn btn-ghost">Join Room</button>
+      </div>
+
+      <div id="join-code-row" class="join-code-row hidden">
+        <input id="input-code" type="text" maxlength="6" placeholder="ROOM CODE" class="code-input" autocomplete="off" />
+        <button id="btn-join" class="btn btn-primary">Join</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROOM (lobby + game + gameover) ===================== -->
+  <section id="screen-room" class="screen">
+    <div class="game-shell">
+      <header class="game-topbar">
+        <div class="topbar-left" id="topbar-left"><!-- room code / round badge, injected --></div>
+
+        <div class="timer-wrap hidden" id="timer-wrap">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring-svg" width="46" height="46" viewBox="0 0 46 46">
+              <circle class="timer-ring-track" cx="23" cy="23" r="19"></circle>
+              <circle class="timer-ring-bar" id="timer-ring-bar" cx="23" cy="23" r="19"></circle>
+            </svg>
+            <span class="timer-num" id="timer-num">--</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-toggle-sidebar" class="icon-btn sidebar-toggle-btn" title="Players & chat">
+            💬<span id="chat-badge" class="chat-badge hidden">0</span>
+          </button>
+          <button id="btn-mute" class="icon-btn" title="Mute sound">🔊</button>
+          <button id="btn-leave" class="icon-btn" title="Leave room">🚪</button>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <aside class="sidebar glass" id="sidebar">
+          <button id="btn-close-sidebar" class="icon-btn sidebar-toggle-btn" style="align-self:flex-end;margin-bottom:10px;">✕</button>
+          <h3>Players</h3>
+          <ul id="player-list" class="player-list"></ul>
+          <div class="chat-wrap">
+            <h3 style="margin-bottom:8px;">Chat</h3>
+            <div id="chat-log" class="chat-log"></div>
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" maxlength="200" placeholder="Say something…" autocomplete="off" />
+              <button type="submit">➤</button>
+            </form>
+          </div>
+        </aside>
+
+        <main class="stage glass" id="main-panel">
+          <!-- lobby / writing / voting / reveal / gameover content injected here -->
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <script src="/shared/avatars.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/sounds.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
