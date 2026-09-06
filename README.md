@@ -1,4 +1,4 @@
-# 2 Truths ✕ 1 Lie
+# Bluffly
 
 A real-time multiplayer party game for 2–12 players. Each round someone
 becomes the **Subject**, writes two true statements and one convincing lie,
@@ -29,10 +29,10 @@ set `PORT` if you want something other than 3000.
 
 1. One player **creates a room** and shares the 5-character code.
 2. Everyone else **joins** with that code (2–12 players per room).
-3. The host picks a round count (3 / 5 / 7) and **starts the game**.
-4. Each round, the **Subject** gets a random prompt and has 60 seconds to
+3. The host picks a round count (6 / 8 / 10) and **starts the game**.
+4. Each round, the **Subject** gets a random prompt and has 120 seconds to
    write 3 statements — 2 true, 1 lie — and mark which one is the lie.
-5. Everyone else gets **20 seconds** to vote for the statement they think is
+5. Everyone else gets **30 seconds** to vote for the statement they think is
    the lie.
 6. The round **reveals** the lie, who voted for what, and hands out points.
 7. The Subject rotates and the next round begins automatically.
@@ -50,10 +50,10 @@ set `PORT` if you want something other than 3000.
 ## Features
 
 - Create/join rooms with a short code, live player list, host badge
-- Host can set round count (3/5/7) and start the game; host transfers
+- Host can set round count (6/8/10) and start the game; host transfers
   automatically if the host disconnects
 - Random writing prompts (40+), no repeats within a single game
-- Server-authoritative writing (60s), voting (20s), and reveal (9s) phases
+- Server-authoritative writing (120s), voting (30s), and reveal (9s) phases
   with visible countdown timers
 - Real-time voting with a "who's voted" indicator that never leaks *what*
   anyone voted until the reveal
