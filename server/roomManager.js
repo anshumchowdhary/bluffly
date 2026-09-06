@@ -9,8 +9,8 @@ const MAX_PLAYERS = 12;
 const CODE_LENGTH = 5;
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I ambiguity
 
-const DEFAULT_ROUNDS = 5;
-const ALLOWED_ROUNDS = [3, 5, 7];
+const DEFAULT_ROUNDS = 8;
+const ALLOWED_ROUNDS = [6, 8, 10];
 
 const WRITE_TIME_MS = 120 * 1000;
 const VOTE_TIME_MS = 30 * 1000;
