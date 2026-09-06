@@ -24,5 +24,5 @@ io.on('connection', (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`2 Truths 1 Lie server running at http://localhost:${PORT}`);
+  console.log(`Bluffly server running at http://localhost:${PORT}`);
 });
