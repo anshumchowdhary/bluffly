@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bluffly — the word party game</title><meta name="description" content="One letter, one category, twenty seconds. A real-time word game for friends.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/style.css"></head><body>
+<header><a class="logo" href="/">Bluffly</a><nav><button id="mute" type="button"></button><button id="leave" type="button" hidden>Leave room</button></nav></header>
+<div id="toast-container" aria-live="polite"></div>
+<main id="app"><p class="loading">Shuffling…</p></main>
+<aside id="chat" hidden><details><summary>Room chat <b id="unread"></b></summary><ul id="log" aria-live="polite"></ul><form id="say"><input maxlength="200" aria-label="Message" placeholder="Say something"><button>Send</button></form></details></aside>
+<script src="/shared/avatars.js"></script><script src="/socket.io/socket.io.js"></script><script src="/js/toast.js"></script><script src="/js/sounds.js"></script><script src="/js/main.js"></script></body></html>
