@@ -4,6 +4,7 @@ const BANK = require('./words');
 const { key, check } = require('./validate');
 
 const rooms = new Map();
+const REACTIONS = ['😂', '🔥', '👏', '😮', '🤔', '💀'];
 const GRACE_MS = Number(process.env.GRACE_MS) || 60000;
 const HOST_GRACE_MS = Math.min(15000, GRACE_MS);
 const NAMES = Object.keys(BANK);
@@ -58,11 +59,11 @@ function view(room, me) {
     settings: { ...settings, hasPassword: !!password },
     categories: NAMES.filter((n) => !BANK[n].desi), allCategories: NAMES.length,
     you: me.id, host: room.host,
-    players: [...room.players.values()].map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, online: p.online, ready: room.phase === 'answer' && !!room.answers[p.id] })),
+    players: [...room.players.values()].map((p) => ({ id: p.id, name: p.name, avatar: p.avatar, score: p.score, streak: p.streak, uniques: p.uniques, best: p.best, online: p.online, ready: room.phase === 'answer' && !!room.answers[p.id] })),
     category: room.category, letter: room.letter,
     // Answers stay on the server until everyone's time is up
     mine: room.answers[me.id]?.text ?? null,
-    results: open ? room.results.map((r) => ({ ...r, votes: undefined, myVote: r.votes?.[me.id] ?? null })) : null,
+    results: open ? room.results : null,
   };
 }
 
@@ -71,10 +72,10 @@ function broadcast(io, room) {
 }
 const toast = (io, room, message, type = 'info') => io.to(room.code).emit('toast', { message, type });
 
-function phase(io, room, name, secs, next) {
+function phase(io, room, name, secs, next, grace = 0) {
   clearTimeout(room.timer);
   Object.assign(room, { phase: name, paused: null, duration: secs * 1000, endsAt: Date.now() + secs * 1000, next });
-  if (next) room.timer = setTimeout(next, secs * 1000);
+  if (next) room.timer = setTimeout(next, secs * 1000 + grace);
   broadcast(io, room);
 }
 
@@ -94,7 +95,7 @@ function startRound(io, room) {
     const c = forms[0][0].toUpperCase();
     if (/[A-Z]/.test(c)) counts[c] = (counts[c] || 0) + 1;
   }
-  const minimum = { chill: 5, standard: 3, strict: 1 }[s.difficulty];
+  const minimum = { chill: 5, standard: 4, strict: 2 }[s.difficulty];
   let letters = Object.keys(counts).filter((c) => counts[c] >= minimum);
   if (!letters.length) letters = Object.keys(counts);
   if (!letters.length) letters = [...'ABCDGKMPRST'];
@@ -102,32 +103,25 @@ function startRound(io, room) {
   Object.assign(room, { category, words: categories[category], letter: letters[crypto.randomInt(letters.length)], answers: {}, results: [] });
   phase(io, room, 'intro', s.mode === 'blitz' ? 2 : 3.5, () => {
     const secs = s.mode === 'blitz' ? Math.max(8, Math.round(s.time * 0.55)) : s.time;
-    phase(io, room, 'answer', secs, () => review(io, room));
+    phase(io, room, 'answer', secs, () => review(io, room), 700);
   });
 }
 
-// Reveal every answer at once. Unlisted ones may be put to the room.
+// The server alone decides validity, from the word database. Nobody votes or overrides.
 function review(io, room) {
-  const { difficulty } = room.settings;
+  const people = ['Cricketers', 'Bollywood Stars', 'Music'].includes(room.category);
   room.results = [...room.players.values()].map((p) => {
     const a = room.answers[p.id];
-    const found = check(a?.text || '', room.letter, room.words);
+    const found = check(a?.text || '', room.letter, room.words, people);
     let status = found.status;
-    if (status === 'unlisted') status = difficulty === 'chill' ? 'valid' : difficulty === 'strict' ? 'rejected' : online(room).some((o) => o.id !== p.id) ? 'vote' : 'valid';
-    return { player: p.id, name: p.name, avatar: p.avatar, answer: a?.text || '', id: found.id, status, left: a?.left || 0, votes: {} };
+    if (status === 'unlisted') status = room.settings.difficulty === 'chill' ? 'valid' : 'rejected';
+    return { player: p.id, name: p.name, avatar: p.avatar, answer: a?.text || '', id: found.id, status, left: a?.left || 0 };
   });
-  const voting = room.results.some((r) => r.status === 'vote');
-  phase(io, room, 'review', voting ? 14 : 6, () => score(io, room));
+  score(io, room);
 }
 
 function score(io, room) {
   const s = room.settings;
-  for (const r of room.results) {
-    if (r.status !== 'vote') continue;
-    const votes = Object.values(r.votes);
-    // Benefit of the doubt: a tie, or nobody voting, accepts the answer
-    r.status = votes.filter(Boolean).length >= votes.filter((v) => !v).length ? 'valid' : 'rejected';
-  }
   const counts = {};
   for (const r of room.results) if (r.status === 'valid') counts[r.id] = (counts[r.id] || 0) + 1;
   for (const r of room.results) {
@@ -140,17 +134,21 @@ function score(io, room) {
     const streak = valid && s.streaks && p && p.streak >= 3 ? 2 : 0;
     r.points = base + speed + streak;
     r.reason = valid ? [`${duplicate ? `Shared by ${counts[r.id]}` : 'Unique'} +${base}`, speed && `speed +${speed}`, streak && `streak +${streak}`].filter(Boolean).join(' · ')
-      : { empty: 'No answer', letter: `Doesn’t start with ${room.letter}`, rejected: `Not accepted as ${room.category}` }[r.status];
-    if (p) p.score += r.points;
+      : { empty: 'No answer', letter: `Doesn’t start with ${room.letter}`, rejected: `Not in our ${room.category} list` }[r.status];
+    if (p) {
+      p.score += r.points;
+      if (valid && !duplicate) p.uniques += 1;
+      p.best = Math.max(p.best, p.streak);
+    }
   }
   room.results.sort((a, b) => b.points - a.points);
-  phase(io, room, 'board', 8, () => startRound(io, room));
+  phase(io, room, 'review', 6, () => phase(io, room, 'board', 8, () => startRound(io, room)));
 }
 
 function finish(io, room) { phase(io, room, 'over', 0, null); }
 
 function toLobby(io, room) {
-  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0 });
+  for (const p of room.players.values()) Object.assign(p, { score: 0, streak: 0, uniques: 0, best: 0 });
   Object.assign(room, { round: 0, category: null, letter: null, answers: {}, results: [] });
   phase(io, room, 'lobby', 0, null);
 }
@@ -159,8 +157,6 @@ function toLobby(io, room) {
 function checkDone(io, room) {
   if (room.paused != null) return;
   if (room.phase === 'answer' && online(room).every((p) => room.answers[p.id])) review(io, room);
-  else if (room.phase === 'review' && room.results.some((r) => r.status === 'vote')
-    && room.results.every((r) => r.status !== 'vote' || online(room).every((p) => p.id === r.player || p.id in r.votes))) score(io, room);
 }
 
 function passHost(io, room) {
@@ -204,7 +200,7 @@ function registerHandlers(io, socket) {
       if (room.banned.has(token)) return 'The host removed you from this room.';
       if (room.settings.password && d.password !== room.settings.password) return 'That room needs the correct password.';
       if (room.players.size >= room.settings.limit) return 'That room is full.';
-      p = { id: crypto.randomBytes(6).toString('hex'), token, name: text(d.name, 16) || 'Player', avatar: [...text(d.avatar, 8)].slice(0, 2).join('') || '🦊', score: 0, streak: 0 };
+      p = { id: crypto.randomBytes(6).toString('hex'), token, name: text(d.name, 16) || 'Player', avatar: [...text(d.avatar, 8)].slice(0, 2).join('') || '🦊', score: 0, streak: 0, uniques: 0, best: 0 };
       room.players.set(p.id, p);
       if (!room.host) room.host = p.id;
     }
@@ -287,14 +283,15 @@ function registerHandlers(io, socket) {
     checkDone(io, room);
   });
 
-  inRoom('vote', (d, room, me) => {
-    if (room.phase !== 'review' || room.paused != null) return 'Voting is closed.';
-    const r = room.results.find((x) => x.player === d.player);
-    if (!r || r.status !== 'vote' || r.player === me.id) return 'You cannot vote on that answer.';
-    if (me.id in r.votes) return 'You already voted.';
-    r.votes[me.id] = !!d.ok;
+  inRoom('react', (d, room, me) => {
+    if (!REACTIONS.includes(d.emoji) || Date.now() - (me.reacted || 0) < 700) return;
+    me.reacted = Date.now();
+    io.to(room.code).emit('react', { name: me.name, emoji: d.emoji });
+  });
+  inRoom('avatar', (d, room, me) => {
+    if (room.phase !== 'lobby') return 'Change your face in the lobby.';
+    me.avatar = [...text(d.avatar, 8)].slice(0, 2).join('') || me.avatar;
     broadcast(io, room);
-    checkDone(io, room);
   });
 
   inRoom('chat', (d, room, me) => {
@@ -311,7 +308,7 @@ function registerHandlers(io, socket) {
     const { room, me } = context();
     if (!room) return;
     me.online = false;
-    me.drop = setTimeout(() => removePlayer(io, room, me.id), GRACE_MS);
+    me.drop = setTimeout(() => removePlayer(io, room, me.id), ['lobby', 'over'].includes(room.phase) ? GRACE_MS : GRACE_MS * 5);
     if (room.host === me.id) room.hostTimer = setTimeout(() => { passHost(io, room); broadcast(io, room); }, HOST_GRACE_MS);
     checkDone(io, room);
     broadcast(io, room);
