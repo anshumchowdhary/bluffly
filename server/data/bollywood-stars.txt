@@ -1,0 +1,94 @@
+# name: Bollywood Stars
+# desi
+aamir khan
+akshay kumar
+alia bhatt
+amitabh bachchan
+anushka sharma
+ayushmann khurrana
+bhumi pednekar
+boman irani
+deepika padukone
+dharmendra
+emraan hashmi
+farhan akhtar
+govinda
+hrithik roshan
+hema malini
+irrfan khan
+janhvi kapoor
+john abraham
+juhi chawla
+kajol
+kangana ranaut
+kareena kapoor
+katrina kaif
+kartik aaryan
+kiara advani
+madhuri dixit
+manoj bajpayee
+nawazuddin siddiqui
+priyanka chopra
+pankaj tripathi
+paresh rawal
+ranbir kapoor
+ranveer singh
+rajkummar rao
+rekha
+shah rukh khan|shahrukh khan|srk
+salman khan
+saif ali khan
+sara ali khan
+shraddha kapoor
+sridevi
+sunny deol
+tabu
+taapsee pannu
+varun dhawan
+vicky kaushal
+vidya balan
+ajay devgn
+abhishek bachchan
+anil kapoor
+arjun kapoor
+anupam kher
+asrani
+bipasha basu
+bobby deol
+disha patani
+dia mirza
+esha deol
+genelia
+huma qureshi
+ileana
+jackie shroff
+jacqueline fernandez
+johnny lever
+kay kay menon
+kriti sanon
+karisma kapoor
+lara dutta
+mithun chakraborty
+mrunal thakur
+nana patekar
+neetu kapoor
+om puri
+preity zinta
+parineeti chopra
+rajesh khanna
+rani mukerji
+riteish deshmukh
+raveena tandon
+shahid kapoor
+sonakshi sinha
+sonam kapoor
+sunil shetty
+sidharth malhotra
+shilpa shetty
+triptii dimri
+urmila
+yami gautam
+zeenat aman
+nora fatehi
+kader khan
+fatima sana shaikh

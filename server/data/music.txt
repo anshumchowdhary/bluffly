@@ -1,0 +1,74 @@
+# name: Music
+arijit singh
+adele
+ar rahman
+anirudh
+badshah
+beyonce
+billie eilish
+bruno mars
+bts
+coldplay
+diljit dosanjh
+drake
+ed sheeran
+eminem
+flute
+guitar
+harmonium
+harry styles
+imagine dragons
+justin bieber
+jubin nautiyal
+kk
+kishore kumar
+kanye west
+lata mangeshkar
+lady gaga
+mohammed rafi
+michael jackson
+neha kakkar
+olivia rodrigo
+piano
+queen
+rihanna
+shreya ghoshal
+sonu nigam
+sidhu moose wala
+sitar
+tabla
+taylor swift
+the weeknd
+udit narayan
+violin
+yo yo honey singh
+zayn
+anuv jain
+alka yagnik
+atif aslam
+ap dhillon
+asha bhosle
+b praak
+darshan raval
+dhol
+drums
+dholak
+guru randhawa
+hardy sandhu
+karan aujla
+king
+mika singh
+mandolin
+mithoon
+prateek kuhad
+pritam
+raftaar
+selena gomez
+saxophone
+shaan
+shankar mahadevan
+sunidhi chauhan
+shehnai
+trumpet
+ukulele
+vishal dadlani

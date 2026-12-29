@@ -1,0 +1,70 @@
+# name: Street Food
+# desi
+aloo tikki|alu tikki
+bhel puri|bhelpuri
+burger
+bun maska
+chaat|chat
+chole kulche
+dabeli
+dahi puri|dahi poori
+dahi bhalla|dahi vada
+egg roll
+frankie
+gol gappa|golgappa|pani puri|paani poori|puchka|phuchka
+gola|chuski
+hot dog
+idli|idly
+jalebi
+jhal muri|jhalmuri
+kachori
+kathi roll
+kulfi
+kebab|kabab
+litti chokha
+maggi
+misal pav
+momos|momo
+masala dosa
+pakora|pakoda
+pav bhaji|pao bhaji
+pizza
+poha
+ragda pattice
+sandwich
+samosa
+sev puri
+shawarma
+taco
+tikka
+vada pav|wada pao
+waffle
+aloo chaat
+anda paratha
+bajji|bhajiya
+bhutta
+chole tikki
+chowmein|chow mein
+chana chaat
+fruit chaat
+french fries
+gup chup
+jigarthanda
+kanji vada
+keema pav
+lassi
+matar kulcha
+malai kulfi
+nimbu pani
+omelette pav
+paneer tikka
+papdi chaat|papri chaat
+pav
+roll
+rabri
+soya chaap
+spring roll
+sugarcane juice|ganne ka ras
+vada
+bread pakora
+sabudana vada

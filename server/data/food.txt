@@ -1,0 +1,109 @@
+# name: Food
+apple
+aloo paratha|alu parantha
+banana
+biryani|briyani
+bread
+burger
+butter chicken
+cake
+cheese
+chocolate
+chole bhature|chole bhatura
+curry
+dal|daal
+dosa|dosai
+dhokla
+doughnut|donut
+egg
+falooda
+fish
+fries
+gulab jamun
+grapes
+halwa|halva
+honey
+ice cream
+idli|idly
+jalebi|jilebi
+jam
+kebab|kabab
+khichdi|khichri
+kiwi
+kulfi
+ladoo|laddu
+lasagna
+lassi
+mango
+maggi
+momos|momo
+noodles
+naan|nan
+omelette
+orange
+paneer
+pasta
+pizza
+poha
+paratha|parantha
+pineapple
+rajma
+rasgulla|rosogolla
+rice
+roti
+sandwich
+samosa
+soup
+sushi
+taco
+tandoori chicken
+upma
+uttapam
+vada|wada
+waffle
+watermelon
+yogurt|yoghurt
+almond
+aam|mango shake
+besan chilla
+bhindi
+brownie
+chapati|chapatti
+chutney
+cookie
+custard
+dahi
+gajar halwa
+garlic bread
+ghewar
+imli
+kadhi
+kaju katli
+keema
+kheer
+lemon
+litchi|lychee
+macaroni
+malai kofta
+milk
+modak
+mutton
+onion
+pancake
+papaya
+peda
+pickle
+potato
+pulao
+puri|poori
+raita
+sabudana vada
+salad
+sambar|sambhar
+sev
+shahi paneer
+sheera
+tomato
+thepla
+vegetable
+walnut

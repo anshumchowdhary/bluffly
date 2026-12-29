@@ -1,0 +1,65 @@
+# name: Sports
+archery
+athletics
+badminton
+baseball
+basketball
+boxing
+carrom
+chess
+cricket
+cycling
+fencing
+football
+golf
+gymnastics
+gilli danda
+hockey
+ice hockey
+judo
+javelin
+kabaddi
+karate
+kho kho
+lacrosse
+marathon
+netball
+polo
+rugby
+rowing
+running
+skating
+squash
+surfing
+swimming
+shooting
+table tennis
+tennis
+volleyball
+weightlifting
+wrestling|kushti
+arm wrestling
+billiards
+bowling
+car racing
+discus throw
+diving
+dodgeball
+handball
+high jump
+long jump
+motogp
+mallakhamb
+pool
+powerlifting
+sailing
+shot put
+skiing
+snooker
+softball
+taekwondo
+triathlon
+water polo
+yoga
+formula one
+f1
